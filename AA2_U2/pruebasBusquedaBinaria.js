@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { writeFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buscarBinarioArreglo, buscarBinarioArchivo } from '../busquedaBinaria.js';
-import { buscarSecuencialArreglo } from '../busquedaSecuencial.js';
-import { abrirArchivo } from '../archivoIndexado.js';
+import { buscarBinarioArreglo, buscarBinarioArchivo } from './busquedaBinaria.js';
+import { buscarSecuencialArreglo } from './busquedaSecuencial.js';
+import { abrirArchivo } from './archivoIndexado.js';
 import { generarDataset } from '../AA1_U2/src/generarDataset.js';
 
 let correctas = 0;
