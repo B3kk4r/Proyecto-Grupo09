@@ -83,6 +83,13 @@ node --expose-gc AA1_U2/pruebas-rendimiento/benchmark.js
 
 Realiza 30 repeticiones por algoritmo y tamaño. Registra tiempos y memoria en `AA1_U2/pruebas-rendimiento/resultados/benchmark.json`. Puede tardar varios minutos.
 
+
+**comparacionesOrdenacion:**
+
+```bash
+node AA1_U2/pruebas-rendimiento/comparacionesOrdenacion.js
+```
+Permite llevar un registro de las comparaciones realizadas sin tocar a ordenación.js y sin afectar a los resultados del benchmark. Solo envuelve el comparador con una función que suma cada llamada y devuelve el mismo resultado. Verifica que el resultado con contador sea idéntico al resultado sin contador, OK = SI.
 ## 6. AA2 – Búsqueda
 
 La búsqueda binaria requiere registros ordenados ascendentemente por ID. Para archivos se utiliza un índice de posiciones en bytes.
