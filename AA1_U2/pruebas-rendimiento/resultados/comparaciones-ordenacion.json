@@ -1,0 +1,94 @@
+{
+  "generado": "2026-12-12T20:15:46.801Z",
+  "node": "v26.15.0",
+  "filas": [
+    {
+      "Registros": 1000,
+      "Algoritmo": "MergeSort",
+      "Repeticiones": 1,
+      "Comparaciones": 8691,
+      "n*log2(n)": 9966,
+      "Comparaciones/(n*log2 n)": 0.872,
+      "Minimo": 8691,
+      "Maximo": 8691,
+      "OK": "SI"
+    },
+    {
+      "Registros": 1000,
+      "Algoritmo": "QuickSort",
+      "Repeticiones": 30,
+      "Comparaciones": 11533,
+      "n*log2(n)": 9966,
+      "Comparaciones/(n*log2 n)": 1.157,
+      "Minimo": 10746,
+      "Maximo": 13237,
+      "OK": "SI"
+    },
+    {
+      "Registros": 10000,
+      "Algoritmo": "MergeSort",
+      "Repeticiones": 1,
+      "Comparaciones": 120333,
+      "n*log2(n)": 132877,
+      "Comparaciones/(n*log2 n)": 0.906,
+      "Minimo": 120333,
+      "Maximo": 120333,
+      "OK": "SI"
+    },
+    {
+      "Registros": 10000,
+      "Algoritmo": "QuickSort",
+      "Repeticiones": 30,
+      "Comparaciones": 160513,
+      "n*log2(n)": 132877,
+      "Comparaciones/(n*log2 n)": 1.208,
+      "Minimo": 150509,
+      "Maximo": 177655,
+      "OK": "SI"
+    },
+    {
+      "Registros": 100000,
+      "Algoritmo": "MergeSort",
+      "Repeticiones": 1,
+      "Comparaciones": 1534831,
+      "n*log2(n)": 1660964,
+      "Comparaciones/(n*log2 n)": 0.924,
+      "Minimo": 1534831,
+      "Maximo": 1534831,
+      "OK": "SI"
+    },
+    {
+      "Registros": 100000,
+      "Algoritmo": "QuickSort",
+      "Repeticiones": 30,
+      "Comparaciones": 2079864,
+      "n*log2(n)": 1660964,
+      "Comparaciones/(n*log2 n)": 1.252,
+      "Minimo": 1996645,
+      "Maximo": 2200931,
+      "OK": "SI"
+    },
+    {
+      "Registros": 500000,
+      "Algoritmo": "MergeSort",
+      "Repeticiones": 1,
+      "Comparaciones": 8828165,
+      "n*log2(n)": 9465784,
+      "Comparaciones/(n*log2 n)": 0.933,
+      "Minimo": 8828165,
+      "Maximo": 8828165,
+      "OK": "SI"
+    },
+    {
+      "Registros": 500000,
+      "Algoritmo": "QuickSort",
+      "Repeticiones": 30,
+      "Comparaciones": 11829550,
+      "n*log2(n)": 9465784,
+      "Comparaciones/(n*log2 n)": 1.25,
+      "Minimo": 11520545,
+      "Maximo": 12707325,
+      "OK": "SI"
+    }
+  ]
+}
