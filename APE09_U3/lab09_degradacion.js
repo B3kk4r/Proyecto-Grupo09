@@ -1,4 +1,4 @@
-const { ArbolBinarioBusqueda } = require('./lab09_bst');
+const { ArbolBinarioBusqueda } = require('../lab09_bst');
 
 // Se busca las claves de 1 a n, que son las que se insertaron. 
 // Se reporta la altura del árbol y el número de pasos para encontrar la clave n.
