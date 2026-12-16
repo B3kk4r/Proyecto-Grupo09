@@ -61,8 +61,38 @@ function postorden(nodo, salida = []) {
     return salida;
 }
 
-// Exporta los tres recorridos para que puedan utilizarse desde otros archivos.
-module.exports = { preorden, inorden, postorden };
+
+// Postorden iterativo: izquierda, derecha, raiz.
+// Utiliza una pila para evitar llamadas recursivas.
+function postordenIterativo(nodo, salida = []) {
+    if (nodo === null) return salida;
+
+    const pila = [nodo];
+    const auxiliar = [];
+
+    while (pila.length > 0) {
+        const actual = pila.pop();
+
+        auxiliar.push(actual.clave);
+
+        if (actual.izq !== null) {
+            pila.push(actual.izq);
+        }
+
+        if (actual.der !== null) {
+            pila.push(actual.der);
+        }
+    }
+
+    while (auxiliar.length > 0) {
+        salida.push(auxiliar.pop());
+    }
+
+    return salida;
+}
+
+// Exporta las cuatro funciones de recorrido.
+module.exports = { preorden, inorden, postorden, postordenIterativo };
 
 // Demostracion: solo se ejecuta cuando se ejecuta directamente
 // con `node lab09_recorridos.js`.
@@ -95,4 +125,40 @@ if (require.main === module) {
 
     // Muestra si el recorrido Inorden produce correctamente una secuencia ordenada.
     console.log('El inorden produce la secuencia ordenada:', ordenado);
+
+    // Validaciones adicionales de los recorridos.
+    const assert = require('node:assert/strict');
+
+    assert.deepEqual(preorden(arbol.raiz),
+        [50, 30, 20, 40, 70, 60, 80]);
+
+    assert.deepEqual(inorden(arbol.raiz),
+        [20, 30, 40, 50, 60, 70, 80]);
+
+    assert.deepEqual(postorden(arbol.raiz),
+        [20, 40, 30, 60, 80, 70, 50]);
+
+    assert.ok(ordenado);
+
+    // Comparacion del postorden recursivo e iterativo.
+    assert.deepEqual(
+        postorden(arbol.raiz),
+        postordenIterativo(arbol.raiz)
+    );
+
+    console.log('Postorden iterativo:',
+        postordenIterativo(arbol.raiz).join(' '));
+
+    // Validacion de un arbol vacio.
+    const vacio = new ArbolBinarioBusqueda();
+
+    assert.deepEqual(preorden(vacio.raiz), []);
+    assert.deepEqual(inorden(vacio.raiz), []);
+    assert.deepEqual(postorden(vacio.raiz), []);
+    assert.deepEqual(postordenIterativo(vacio.raiz), []);
+
+    console.log('Validacion de recorridos: OK');
+    console.log('Postorden recursivo e iterativo coinciden: OK');
+    console.log('Validacion de arbol vacio: OK');
+
 }
