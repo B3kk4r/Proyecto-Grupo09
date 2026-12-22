@@ -48,10 +48,9 @@ Proyecto-Grupo09/
 ├── AA3_U2/
 │   ├── src/heaps.js
 │   ├── pruebas-validacion/        # Pruebas de Heaps e integración
+|   ├── pruebas-rendimiento/ 
 │   └── matrizCasosPrueba.md
 ├── src/ArbolAVL/                  # GreenBST, nodos, búsqueda, eliminación y recorrido
-├── pruebas-rendimiento/          # Directorio de la raíz
-├── pruebas-validacion/           # Directorio de la raíz
 └── README.md
 ```
 
