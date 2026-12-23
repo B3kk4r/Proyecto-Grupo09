@@ -11,8 +11,7 @@ const TAMANIO_BLOQUE = 1000;
 
 // Obtengo la ruta donde se guardaran los archivos.
 const carpetaActual = dirname(fileURLToPath(import.meta.url));
-const carpetaUnidad = join(carpetaActual, '..');
-const carpetaDatos = join(carpetaUnidad, 'datos-busqueda');
+const carpetaDatos = join(carpetaActual, 'datos-busqueda');
 
 // Verifica que los registros esten ordenados por ID.
 export function esteOrdenadoPorId(registros) {

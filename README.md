@@ -30,28 +30,28 @@ Todos los comandos siguientes se ejecutan desde la raíz del proyecto (la carpet
 
 ```text
 Proyecto-Grupo09/
-├── AA1_U2/
-│   ├── src/                       # Ordenación, comparadores y generador de datos
-│   ├── pruebas-validacion/        # Pruebas y demostración
-│   └── pruebas-rendimiento/       # Benchmark y resultados JSON
-├── AA2_U2/
-│   ├── busquedaBinaria.js
-│   ├── busquedaSecuencial.js
-│   ├── archivoIndexado.js
-│   ├── prepararDatosBusqueda.js
-│   ├── pruebasBusquedaBinaria.js
-│   ├── benchmarkBusqueda.js
-│   ├── cuadroComparativo.html
-│   ├── resultados-busqueda.json
-│   ├── datos-busqueda/
-│   └── BUSQUEDA_BINARIA.md
-├── AA3_U2/
-│   ├── src/heaps.js
-│   ├── pruebas-validacion/        # Pruebas de Heaps e integración
-│   └── matrizCasosPrueba.md
-├── src/ArbolAVL/                  # GreenBST, nodos, búsqueda, eliminación y recorrido
-├── pruebas-rendimiento/          # Directorio de la raíz
-├── pruebas-validacion/           # Directorio de la raíz
+├── AAs_U2/
+│   ├── AA1_U2/
+│   │   ├── src/                       # Ordenación, comparadores y generador de datos
+│   │   ├── pruebas-validacion/        # Pruebas y demostración
+│   │   └── pruebas-rendimiento/       # Benchmark y resultados JSON
+│   ├── AA2_U2/
+│   │   ├── busquedaBinaria.js
+│   │   ├── busquedaSecuencial.js
+│   │   ├── archivoIndexado.js
+│   │   ├── prepararDatosBusqueda.js
+│   │   ├── pruebasBusquedaBinaria.js
+│   │   ├── benchmarkBusqueda.js
+│   │   ├── cuadroComparativo.html
+│   │   ├── resultados-busqueda.json
+│   │   ├── datos-busqueda/
+│   │   └── BUSQUEDA_BINARIA.md
+│   └── AA3_U2/
+│       ├── src/heaps.js
+│       ├── pruebas-validacion/        # Pruebas de Heaps e integración
+│       ├── pruebas-rendimiento/       
+│       └── matrizCasosPrueba.md
+├── src/ArbolAVL/                      # GreenBST, nodos, búsqueda, eliminación y recorrido
 └── README.md
 ```
 
@@ -64,13 +64,13 @@ MergeSort y QuickSort ordenan por categoría ascendente, precio descendente, pro
 **Pruebas:**
 
 ```bash
-node AA1_U2/pruebas-validacion/pruebasOrdenacion.js
+node AAs_U2/AA1_U2/pruebas-validacion/pruebasOrdenacion.js
 ```
 
 **Demostración:**
 
 ```bash
-node AA1_U2/pruebas-validacion/demostracion.js
+node AAs_U2/AA1_U2/pruebas-validacion/demostracion.js
 ```
 
 Muestra los primeros diez registros antes y después de ordenar 100.000 registros, tiempos y verificación del orden.
@@ -78,16 +78,16 @@ Muestra los primeros diez registros antes y después de ordenar 100.000 registro
 **Benchmark:**
 
 ```bash
-node --expose-gc AA1_U2/pruebas-rendimiento/benchmark.js
+node --expose-gc AAs_U2/AA1_U2/pruebas-rendimiento/benchmark.js
 ```
 
-Realiza 30 repeticiones por algoritmo y tamaño. Registra tiempos y memoria en `AA1_U2/pruebas-rendimiento/resultados/benchmark.json`. Puede tardar varios minutos.
+Realiza 30 repeticiones por algoritmo y tamaño. Registra tiempos y memoria en `AAs_U2/AA1_U2/pruebas-rendimiento/resultados/benchmark.json`. Puede tardar varios minutos.
 
 
 **comparacionesOrdenacion:**
 
 ```bash
-node AA1_U2/pruebas-rendimiento/comparacionesOrdenacion.js
+node AAs_U2/AA1_U2/pruebas-rendimiento/comparacionesOrdenacion.js
 ```
 Permite llevar un registro de las comparaciones realizadas sin tocar a ordenación.js y sin afectar a los resultados del benchmark. Solo envuelve el comparador con una función que suma cada llamada y devuelve el mismo resultado. Verifica que el resultado con contador sea idéntico al resultado sin contador, OK = SI.
 ## 6. AA2 – Búsqueda
@@ -97,7 +97,7 @@ La búsqueda binaria requiere registros ordenados ascendentemente por ID. Para a
 **Pruebas:**
 
 ```bash
-node AA2_U2/pruebasBusquedaBinaria.js
+node AAs_U2/AA2_U2/pruebasBusquedaBinaria.js
 ```
 
 Durante la validación se corrigieron tres importaciones del archivo de pruebas para utilizar rutas relativas a su propia carpeta (`./`). No se modificaron los algoritmos.
@@ -105,32 +105,33 @@ Durante la validación se corrigieron tres importaciones del archivo de pruebas 
 **Generación opcional de datos:**
 
 ```bash
-node AA2_U2/prepararDatosBusqueda.js
+node AAs_U2/AA2_U2/prepararDatosBusqueda.js
 ```
 
-El script genera 1.000, 50.000 y 500.000 registros en `datos-busqueda/` en la raíz del proyecto, según su implementación actual. Los benchmarks generan sus propios datos temporales.
+El script genera 1.000, 50.000 y 500.000 registros en `AAs_U2/AA2_U2/datos-busqueda/`, según su implementación actual. Los benchmarks generan sus propios datos temporales.
 
 **Benchmark rápido y completo (ejecutar uno según la necesidad):**
 
 ```bash
-node AA2_U2/benchmarkBusqueda.js --rapido
-node AA2_U2/benchmarkBusqueda.js
+node AAs_U2/AA2_U2/benchmarkBusqueda.js --rapido
+node AAs_U2/AA2_U2/benchmarkBusqueda.js
 ```
 
-El modo rápido solicita 20 consultas por tamaño; el completo solicita 1.000, excepto la búsqueda secuencial en archivo, limitada a 30 consultas exitosas. Ambos incluyen una consulta por combinación para ID ausente. Los resultados se guardan en `AA2_U2/resultados-busqueda.json`. El modo rápido sobrescribe el JSON, por lo que debe conservarse una copia de los resultados oficiales o regenerarse el benchmark completo antes de entregar.
+El modo rápido solicita 20 consultas por tamaño; el completo solicita 1.000, excepto la búsqueda secuencial en archivo, limitada a 30 consultas exitosas. Ambos incluyen una consulta por combinación para ID ausente. Los resultados se guardan en `AAs_U2/AA2_U2/resultados-busqueda.json`. El modo rápido sobrescribe el JSON, por lo que debe conservarse una copia de los resultados oficiales o regenerarse el benchmark completo antes de entregar.
 
-**Demostración visual:** abrir `AA2_U2/cuadroComparativo.html` en un navegador y seleccionar `AA2_U2/resultados-busqueda.json` mediante el control de carga de archivos.
+**Demostración visual:** abrir `AAs_U2/AA2_U2/cuadroComparativo.html` en un navegador y seleccionar `AAs_U2/AA2_U2/resultados-busqueda.json` mediante el control de carga de archivos.
 
 ## 7. AA3 – Heaps e integración
 
 Incluye estructuras MinHeap y MaxHeap implementadas sobre arreglos.
 
 ```bash
-node --test AA3_U2/pruebas-validacion/pruebasHeaps.test.js
-node --test AA3_U2/pruebas-validacion/matrizCasosPrueba.test.js
+node --test AAs_U2/AA3_U2/pruebas-validacion/pruebasHeaps.test.js
+node --test AAs_U2/AA3_U2/pruebas-validacion/matrizCasosPrueba.test.js
+node --expose-gc AAs_U2/AA3_U2/pruebas-rendimiento/benchmarkHeaps.js
 ```
 
-La matriz incluye casos de Heaps, ordenación y búsqueda. El benchmark específico de Heaps no está presente en la copia revisada: incorporar su comando y ubicación de resultados cuando se integre el archivo definitivo. No se incluye una demostración independiente de Heaps en esta copia.
+La matriz incluye casos de Heaps, ordenación y búsqueda.
 
 ## 8. Validación del proyecto
 
@@ -146,7 +147,6 @@ Pruebas realizadas en Windows con Node.js v24.19.0, sobre la rama de consolidaci
 
 La demostración de ordenación conservó los 100.000 registros y verificó el orden correcto en ambos algoritmos: MergeSort (265,88 ms) y QuickSort (330,41 ms). Estos tiempos corresponden a una ejecución de demostración, no al benchmark oficial.
 
-Pendiente: verificar los benchmarks en una copia independiente para no sobrescribir las métricas oficiales, integrar el comando de benchmark de Heaps cuando esté disponible y repetir la validación desde cero en otro ordenador físico. No se certifica todavía dicha validación externa.
 
 ## 9. Repositorio
 
