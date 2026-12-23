@@ -127,9 +127,10 @@ Incluye estructuras MinHeap y MaxHeap implementadas sobre arreglos.
 ```bash
 node --test AA3_U2/pruebas-validacion/pruebasHeaps.test.js
 node --test AA3_U2/pruebas-validacion/matrizCasosPrueba.test.js
+node --expose-gc AA3_U2/pruebas-rendimiento/benchmarkHeaps.js
 ```
 
-La matriz incluye casos de Heaps, ordenación y búsqueda. El benchmark específico de Heaps no está presente en la copia revisada: incorporar su comando y ubicación de resultados cuando se integre el archivo definitivo. No se incluye una demostración independiente de Heaps en esta copia.
+La matriz incluye casos de Heaps, ordenación y búsqueda.
 
 ## 8. Validación del proyecto
 
